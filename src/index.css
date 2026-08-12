@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+* {
+    font-family: "Outfit", "Inter";
+}
+
+@layer utilities {
+    /* Card styles */
+    .card {
+        @apply bg-white rounded-lg border border-slate-200/70;
+    }
+    .card-hover {
+        @apply hover:-translate-y-0.5 transition-all duration-300;
+    }
+
+    /* Button styles */
+    .btn-primary {
+        @apply bg-linear-to-r from-indigo-600 to-indigo-500 text-white px-5 py-2.5 rounded-md text-sm
+            hover:from-indigo-700 hover:to-indigo-600 transition-all duration-200 shadow-md shadow-indigo-500/25
+            active:scale-[0.98];
+    }
+    .btn-secondary {
+        @apply bg-white text-slate-700 border border-slate-200 px-5 py-2.5 rounded-md text-sm
+            hover:bg-slate-50 hover:border-slate-300 transition-all duration-200;
+    }
+
+    /* Page header */
+    .page-header {
+        @apply mb-8;
+    }
+    .page-title {
+        @apply text-2xl font-medium text-slate-900 tracking-tight;
+    }
+    .page-subtitle {
+        @apply text-slate-500 text-sm mt-1;
+    }
+
+    /* Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.4s ease-out;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+}
+
+/* Selection */
+::selection {
+    @apply bg-indigo-100 text-indigo-900;
+}
